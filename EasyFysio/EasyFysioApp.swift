@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct EasyFysioApp: App {
@@ -13,5 +14,6 @@ struct EasyFysioApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: ExerciseItem.self)
     }
 }
