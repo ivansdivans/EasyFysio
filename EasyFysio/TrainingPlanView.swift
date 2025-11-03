@@ -13,6 +13,8 @@ struct TrainingPlanView: View {
     @Environment(\.modelContext) private var context
     @Query private var exercises: [ExerciseItem]
     @State private var newExerciseName: String = ""
+    @State private var newExerciseDetails: String = ""
+    @State private var newExerciseReps: Int = 0
 
     var body: some View {
         VStack {
@@ -22,17 +24,26 @@ struct TrainingPlanView: View {
             TextField("Exercise name", text: $newExerciseName)
                 .textFieldStyle(.roundedBorder)
                 .submitLabel(.done)
-                .onSubmit {
-                    addExercise()
-                }
                 .accessibilityLabel("Exercise name input")
+            TextField("Details", text: $newExerciseDetails)
+                .textFieldStyle(.roundedBorder)
+                .submitLabel(.done)
+                .accessibilityLabel("Exercise details input")
+            TextField("Reps", value: $newExerciseReps, format: .number)
+                .textFieldStyle(.roundedBorder)
+                .submitLabel(.done)
+                .accessibilityLabel("Exercise reps input")
 
             Button {
                 addExercise()
             } label: {
                 Text("Add an exercise")
             }
-            .disabled(newExerciseName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            .disabled(
+                newExerciseName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || newExerciseDetails.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                || newExerciseReps == 0
+            )
 
             Spacer()
             Divider()
@@ -40,11 +51,15 @@ struct TrainingPlanView: View {
                 .font(.title)
             List {
                 ForEach (exercises) { exercise in
-                    HStack {
-                        Image(systemName: "figure.cooldown")
-                            .imageScale(.large)
-                            .foregroundStyle(.tint)
-                        Text(exercise.name)
+                    VStack {
+                        HStack {
+                            Image(systemName: "figure.cooldown")
+                                .imageScale(.large)
+                                .foregroundStyle(.tint)
+                            Text(exercise.name)
+                            Text("\(exercise.reps)x")
+                        }
+                        Text(exercise.details)
                     }
                 }
                 .onDelete { indexes in
@@ -58,9 +73,15 @@ struct TrainingPlanView: View {
     }
     
     func addExercise() {
-        let item = ExerciseItem(name: newExerciseName)
+        let item = ExerciseItem(
+            name: newExerciseName,
+            details: newExerciseDetails,
+            reps: newExerciseReps
+        )
         context.insert(item)
         newExerciseName = ""
+        newExerciseDetails = ""
+        newExerciseReps = 0
     }
     
     func deleteExercise(_ exercise: ExerciseItem) {
@@ -68,6 +89,7 @@ struct TrainingPlanView: View {
     }
 }
 
+// TODO: add model context to preview
 #Preview {
     TrainingPlanView()
 }
