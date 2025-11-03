@@ -46,16 +46,53 @@ enum ExerciseItemSchemeV2: VersionedSchema {
     final class ExerciseItem: Identifiable {
         var id: String
         var name: String
-        var details: String
-        var reps: Int
-        var sets: Int
+        var details: String = ""
+        var reps: Int = 0
+        var sets: Int = 0
         
-        init(name: String, details: String, reps: Int, sets: Int) {
+        init(
+            name: String,
+            details: String = "",
+            reps: Int = 0,
+            sets: Int = 0
+        ) {
             self.id = UUID().uuidString
             self.name = name
             self.details = details
             self.reps = reps
             self.sets = sets
         }
+    }
+}
+
+// MARK: Migration Plan
+enum ExerciseItemMigrationPlan: SchemaMigrationPlan {
+    static var schemas: [any VersionedSchema.Type] {
+        // Place these in their version order, so SwiftData can migrate between versions in order
+        [
+            ExerciseItemSchemeV1.self,
+            ExerciseItemSchemeV2.self
+        ]
+    }
+    
+    static let migrateV1toV2 = MigrationStage.custom(
+        fromVersion: ExerciseItemSchemeV1.self,
+        toVersion: ExerciseItemSchemeV2.self,
+        willMigrate: { context in
+            // Access V1 types here if you needed to normalize legacy data
+            // e.g. trimming names, deduping, etc.
+        }, didMigrate: { context in
+            // Now the store uses V2; fetch V2 models and back-fill anything you want.
+            // Because we set property defaults on the V2 model, this is optional.
+            let allExerciseItems = try context.fetch(FetchDescriptor<ExerciseItemSchemeV2.ExerciseItem>())
+            for item in allExerciseItems {
+                if item.details.isEmpty { item.details = "Not provided" }
+            }
+            try context.save()
+        }
+    )
+    
+    static var stages: [MigrationStage] {
+        [migrateV1toV2]
     }
 }
