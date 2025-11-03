@@ -8,6 +8,8 @@
 import Foundation
 import SwiftData
 
+typealias ExerciseItem = ExerciseItemSchemeV2.ExerciseItem
+
 enum ExerciseItemSchemeV1: VersionedSchema {
     /// the first number should change when something backward-incompatible is introduced
     /// the second number should change when adding functionality that is backwards compatible
