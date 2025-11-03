@@ -14,7 +14,7 @@ enum ExerciseItemSchemeV1: VersionedSchema {
     /// the first number should change when something backward-incompatible is introduced
     /// the second number should change when adding functionality that is backwards compatible
     /// the third should change when you make bug fixes
-    static var versionIdentifier = Schema.Version(1, 0, 0)
+    static let versionIdentifier = Schema.Version(1, 0, 0)
     
     static var models: [any PersistentModel.Type] {
         [ExerciseItem.self]
@@ -36,7 +36,7 @@ enum ExerciseItemSchemeV2: VersionedSchema {
     /// the first number should change when something backward-incompatible is introduced
     /// the second number should change when adding functionality that is backwards compatible
     /// the third should change when you make bug fixes
-    static var versionIdentifier = Schema.Version(2, 0, 0)
+    static let versionIdentifier = Schema.Version(2, 0, 0)
     
     static var models: [any PersistentModel.Type] {
         [ExerciseItem.self]
