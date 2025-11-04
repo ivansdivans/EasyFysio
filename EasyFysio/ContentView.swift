@@ -15,11 +15,14 @@ struct ContentView: View {
             Tab("Train", systemImage: "figure.highintensity.intervaltraining.circle.fill") {
                 TrainingPlanView()
             }
-            Tab("Clock", systemImage: "timer.circle.fill") {
+            Tab("Timer", systemImage: "timer") {
                 TimerView()
             }
             Tab("Benchmark", systemImage: "ruler.fill") {
                 BenchmarkView()
+            }
+            Tab("Catalog", systemImage: "book.pages.fill") {
+                CatalogView()
             }
         }
     }

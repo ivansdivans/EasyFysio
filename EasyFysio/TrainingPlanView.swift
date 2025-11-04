@@ -18,6 +18,16 @@ struct TrainingPlanView: View {
 
     var body: some View {
         VStack {
+            // TODO: move logic for adding exercise to Catalog (mimic Reminder app UX)
+            // TODO: in this file button "create training" which presents modal view
+            // modal view has list of exercises with checkbox
+            // in top right corner done
+            // in top left corner cancel
+            // swiping down also cancels
+            // on done press, close modal and show list of chosen exercises
+            // in top right corner of main screen button "Edit" which presents modal again
+            // in edit modal selected exercises are on top
+            // the rest of exercies below separated by devider
             Text("Start here")
                 .font(.title)
 
