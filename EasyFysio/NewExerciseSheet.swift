@@ -1,5 +1,5 @@
 //
-//  NewExerciseView.swift
+//  NewExerciseSheet.swift
 //  EasyFysio
 //
 //  Created by Ivans Mihailovs on 08/11/2025.
@@ -8,8 +8,7 @@
 import SwiftUI
 import SwiftData
 
-// TODO: rename to NewExerciseSheet
-struct NewExerciseView: View {
+struct NewExerciseSheet: View {
     @Environment(\.modelContext) private var context
     @Query private var exercises: [ExerciseItem]
     @State private var newExerciseName: String = ""
@@ -74,7 +73,7 @@ struct NewExerciseView: View {
 }
 
 #Preview {
-    NewExerciseView(
+    NewExerciseSheet(
         isPresented: Binding(
             get: { return true },
             set: { _ in }

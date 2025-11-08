@@ -11,7 +11,7 @@ import SwiftData
 struct CatalogView: View {
     @Environment(\.modelContext) private var context
     @Query private var exercises: [ExerciseItem]
-    @State var showingNewExerciseView: Bool = false
+    @State var showingNewExerciseSheet: Bool = false
 
     var body: some View {
         NavigationView {
@@ -34,14 +34,14 @@ struct CatalogView: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button {
-                        showingNewExerciseView = true
+                        showingNewExerciseSheet = true
                     } label: {
                         Image(systemName: "plus")
                     }
                 }
             }
-            .sheet(isPresented: $showingNewExerciseView) {
-                NewExerciseView(isPresented: $showingNewExerciseView)
+            .sheet(isPresented: $showingNewExerciseSheet) {
+                NewExerciseSheet(isPresented: $showingNewExerciseSheet)
             }
         }
     }
