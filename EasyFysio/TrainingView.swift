@@ -1,5 +1,5 @@
 //
-//  TrainingPlanView.swift
+//  TrainingView.swift
 //  EasyFysio
 //
 //  Created by Ivans Mihailovs on 19/10/2025.
@@ -8,7 +8,7 @@
 import SwiftUI
 import SwiftData
 
-struct TrainingPlanView: View {
+struct TrainingView: View {
     // @Environment(\.modelContext) private var context
     // create new swiftdata model
     // @Query private var trainingPlan: TrainingPlan
@@ -39,5 +39,5 @@ struct TrainingPlanView: View {
 }
 
 #Preview {
-    TrainingPlanView()
+    TrainingView()
 }

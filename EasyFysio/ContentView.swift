@@ -13,7 +13,7 @@ struct ContentView: View {
     var body: some View {
         TabView {
             Tab("Train", systemImage: "figure.climbing") {
-                TrainingPlanView()
+                TrainingView()
             }
             Tab("Timer", systemImage: "timer") {
                 TimerView()
