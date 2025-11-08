@@ -8,6 +8,7 @@
 import SwiftUI
 import SwiftData
 
+// TODO: rename to NewExerciseSheet
 struct NewExerciseView: View {
     @Environment(\.modelContext) private var context
     @Query private var exercises: [ExerciseItem]

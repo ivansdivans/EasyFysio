@@ -8,7 +8,7 @@
 import Foundation
 import SwiftData
 
-enum DayOfTheWeek: String, CaseIterable {
+enum DayOfTheWeek: String, CaseIterable, Codable {
     case monday = "Monday"
     case tuesday = "Tuesday"
     case wednesday = "Wednesday"
@@ -18,7 +18,7 @@ enum DayOfTheWeek: String, CaseIterable {
     case sunday = "Sunday"
 }
 
-enum ExerciseGroup: String, CaseIterable {
+enum ExerciseGroup: String, CaseIterable, Codable {
     case warmup = "Warmup"
     case blockOne = "Block One"
     case restBlockOne = "Rest B1"

@@ -9,32 +9,32 @@ import SwiftUI
 import SwiftData
 
 struct TrainingView: View {
-    // @Environment(\.modelContext) private var context
-    // create new swiftdata model
-    // @Query private var trainingPlan: TrainingPlan
+    @Environment(\.modelContext) private var context
+    @Query private var trainingPlans: [TrainingPlan]
+    @State var showingTrainingPlanSheet: Bool = false
 
     var body: some View {
-        VStack {
-            Button {
-                createTraining()
-            } label: {
-                Text("Create training plan")
+        NavigationView {
+            VStack {
+                Text("Training time")
+            }
+            .navigationTitle("Training")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        showingTrainingPlanSheet = true
+                        // in top right corner of main screen button "Edit" which presents modal again
+                        // in edit modal selected exercises are on top
+                        // the rest of exercies below separated by devider
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingTrainingPlanSheet) {
+                TrainingPlanSheet(isPresented: $showingTrainingPlanSheet)
             }
         }
-    }
-    
-    func createTraining() {
-        print("training plan button pressed")
-        // open modal
-        // modal view has list of exercises with checkbox
-        // in top right corner done
-        // in top left corner cancel
-        // swiping down also cancels
-        // on done press, close modal and show list of chosen exercises
-        
-        // in top right corner of main screen button "Edit" which presents modal again
-        // in edit modal selected exercises are on top
-        // the rest of exercies below separated by devider
     }
 }
 
