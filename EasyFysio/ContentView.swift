@@ -18,7 +18,7 @@ struct ContentView: View {
             Tab("Timer", systemImage: "timer") {
                 TimerView()
             }
-            Tab("Benchmark", systemImage: "ruler.fill") {
+            Tab("Benchmark", systemImage: "ruler") {
                 BenchmarkView()
             }
             Tab("Catalog", systemImage: "book.pages.fill") {

@@ -27,7 +27,9 @@ struct TrainingView: View {
                         // in edit modal selected exercises are on top
                         // the rest of exercies below separated by devider
                     } label: {
-                        Image(systemName: "plus")
+                        Image(systemName: "gearshape")
+                        // if training plan does not exist, show "plus"
+                        // if it exists, show "gearshape"
                     }
                 }
             }
